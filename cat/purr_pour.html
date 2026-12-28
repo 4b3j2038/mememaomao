@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>呼嚕日常 Purr & Pour｜溫馨貓咪咖啡廳</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts：圓潤優雅的繁體中文字體與英文襯線體 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- 引入 Font Awesome 圖示庫 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind 自訂色票與字體設定 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FAF6F0',      // 溫柔米白背景
+                        latte: '#EFE6D8',      // 淺奶茶區塊底色
+                        oat: '#E2D4C0',        // 燕麥色邊框/裝飾
+                        cocoa: '#6B4F3B',      // 暖棕色主色
+                        espresso: '#4A3525',   // 深咖啡文字色
+                        caramel: '#C89B7B',    // 焦糖點綴色
+                        sage: '#8FA395',       // 鼠尾草綠小點綴
+                    },
+                    fontFamily: {
+                        sans: ['"Zen Maru Gothic"', 'sans-serif'],
+                        serif: ['"Cormorant Garamond"', '"Zen Maru Gothic"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 自訂捲動淡入動畫 */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 菜單切換淡入動畫 */
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .menu-item-animate {
+            animation: fadeSlideUp 0.45s ease forwards;
+        }
+
+        /* 圖片懸停柔和放大 */
+        .img-zoom {
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .group:hover .img-zoom {
+            transform: scale(1.06);
+        }
+
+        /* 自訂捲軸樣式 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF6F0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D5C3AE;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #B89F84;
+        }
+    </style>
+</head>
+<body class="bg-cream text-espresso font-sans antialiased selection:bg-caramel/30 selection:text-espresso overflow-x-hidden">
+
+    <!-- ==================== 頂部導覽列 ==================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-cream/85 backdrop-blur-md border-b border-oat/50">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+            <!-- 品牌 Logo -->
+            <a href="#hero" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-full bg-cocoa text-cream flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+                    <i class="fa-solid fa-paw text-lg"></i>
+                </div>
+                <div class="leading-tight">
+                    <span class="block text-lg font-bold tracking-wider text-espresso">呼嚕日常</span>
+                    <span class="block text-[11px] font-serif tracking-[0.2em] text-cocoa uppercase">Purr &amp; Pour</span>
+                </div>
+            </a>
+
+            <!-- 桌面版導覽連結 -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-cocoa">
+                <a href="#story" class="hover:text-espresso transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-caramel after:transition-all hover:after:w-full">店家故事</a>
+                <a href="#cats" class="hover:text-espresso transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-caramel after:transition-all hover:after:w-full">貓咪介紹</a>
+                <a href="#menu" class="hover:text-espresso transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-caramel after:transition-all hover:after:w-full">咖啡廳菜單</a>
+                <a href="#gallery" class="hover:text-espresso transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-caramel after:transition-all hover:after:w-full">實景與氛圍</a>
+                <a href="#footer" class="ml-2 px-5 py-2.5 rounded-full bg-cocoa text-cream hover:bg-espresso transition-colors shadow-sm">
+                    店內資訊
+                </a>
+            </nav>
+
+            <!-- 手機版選單按鈕 -->
+            <button id="mobile-menu-btn" aria-label="開啟選單" class="md:hidden w-10 h-10 rounded-xl bg-latte/80 text-cocoa flex items-center justify-center hover:bg-oat transition-colors">
+                <i class="fa-solid fa-bars text-lg"></i>
+            </button>
+        </div>
+
+        <!-- 手機版展開選單 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cream border-b border-oat shadow-lg">
+            <div class="px-6 py-5 flex flex-col gap-3 text-cocoa font-medium">
+                <a href="#story" class="mobile-link py-2 px-3 rounded-xl hover:bg-latte transition-colors">店家故事 Our Story</a>
+                <a href="#cats" class="mobile-link py-2 px-3 rounded-xl hover:bg-latte transition-colors">貓咪介紹 Our Cats</a>
+                <a href="#menu" class="mobile-link py-2 px-3 rounded-xl hover:bg-latte transition-colors">咖啡廳菜單 Cafe Menu</a>
+                <a href="#gallery" class="mobile-link py-2 px-3 rounded-xl hover:bg-latte transition-colors">實景與氛圍 Gallery</a>
+                <a href="#footer" class="mobile-link mt-2 py-3 text-center rounded-full bg-cocoa text-cream">預約與店內資訊</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 主視覺 Hero Section ==================== -->
+    <section id="hero" class="relative min-h-[92vh] flex items-center justify-center pt-20 overflow-hidden">
+        <!-- 背景圖片與柔和遮罩 -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=1920&q=80" 
+                 onerror="this.onerror=null;this.src='https://placehold.co/1920x1080/EFE6D8/6B4F3B?text=Purr+%26+Pour+Cafe'"
+                 alt="呼嚕日常咖啡廳主視覺" 
+                 class="w-full h-full object-cover object-center">
+            <div class="absolute inset-0 bg-gradient-to-b from-espresso/50 via-espresso/35 to-cream"></div>
+        </div>
+
+        <!-- 主視覺文字 -->
+        <div class="relative z-10 max-w-4xl mx-auto px-6 text-center text-cream">
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cream/20 backdrop-blur-md border border-cream/30 text-xs sm:text-sm tracking-widest mb-6">
+                <i class="fa-solid fa-mug-hot"></i> 台南永康・手沖咖啡與浪貓中途空間
+            </span>
+            <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold tracking-wider leading-tight mb-5 drop-shadow-sm">
+                在呼嚕聲與咖啡香之間<br>找回屬於你的慢日常
+            </h1>
+            <p class="font-serif italic text-xl sm:text-2xl text-cream/90 mb-10 tracking-wide">
+                Purr &amp; Pour — A cozy sanctuary for coffee lovers and furry friends.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#cats" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-cream text-espresso font-bold shadow-lg hover:bg-latte transition-all hover:-translate-y-0.5">
+                    遇見我們的店貓 <i class="fa-solid fa-paw ml-1.5 text-caramel"></i>
+                </a>
+                <a href="#menu" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-cocoa/80 backdrop-blur-sm text-cream border border-cream/30 font-medium hover:bg-cocoa transition-all hover:-translate-y-0.5">
+                    瀏覽今日菜單
+                </a>
+            </div>
+        </div>
+
+        <!-- 向下捲動提示 -->
+        <a href="#story" aria-label="向下捲動" class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 text-cocoa/80 animate-bounce">
+            <i class="fa-solid fa-chevron-down text-xl"></i>
+        </a>
+    </section>
+
+    <!-- ==================== 1. 店家故事 Our Story ==================== -->
+    <section id="story" class="py-20 sm:py-28 bg-cream">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                <!-- 左側：溫暖咖啡廳空間視覺圖 -->
+                <div class="lg:col-span-6 reveal">
+                    <div class="relative">
+                        <div class="absolute -top-4 -left-4 w-24 h-24 rounded-full bg-oat/70 -z-10"></div>
+                        <div class="absolute -bottom-5 -right-5 w-36 h-36 rounded-3xl bg-latte -z-10"></div>
+                        <div class="overflow-hidden rounded-3xl shadow-xl aspect-[4/5] sm:aspect-[4/3] lg:aspect-[4/5] bg-latte">
+                            <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1000&q=80" 
+                                 onerror="this.onerror=null;this.src='https://placehold.co/800x1000/EFE6D8/6B4F3B?text=Our+Story'"
+                                 alt="呼嚕日常溫暖的咖啡廳空間" 
+                                 class="w-full h-full object-cover img-zoom">
+                        </div>
+                        <!-- 浮動小標籤卡片 -->
+                        <div class="absolute bottom-6 left-6 bg-cream/95 backdrop-blur-md px-5 py-3.5 rounded-2xl shadow-lg border border-oat/60">
+                            <p class="text-xs text-cocoa tracking-widest uppercase font-serif">Since 2022</p>
+                            <p class="text-sm font-bold text-espresso mt-0.5">已協助 18 隻浪貓找到幸福家庭</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 右側：品牌故事與三大核心特色 -->
+                <div class="lg:col-span-6 reveal">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="w-8 h-[2px] bg-caramel"></span>
+                        <span class="text-sm font-serif tracking-[0.2em] text-caramel uppercase font-semibold">Our Story</span>
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-espresso mb-6 leading-snug">
+                        一杯手沖的溫度，<br>一個讓貓與人都能安心呼嚕的角落
+                    </h2>
+                    <div class="space-y-4 text-cocoa leading-relaxed text-[15px] sm:text-base">
+                        <p>
+                            「呼嚕日常 Purr &amp; Pour」誕生於一個下著細雨的午後。主理人是一位熱愛淺焙手沖的咖啡師，也是長年投入流浪貓救援的中途志工。我們發現，在步調飛快的城市裡，人們渴望一個能真正放鬆喘口氣的地方；而街頭的浪貓們，也正在等待一個被溫柔接住的機會。
+                        </p>
+                        <p>
+                            於是，我們把木質暖陽、現磨咖啡香與貓咪的呼嚕聲揉合在一起。這裡沒有刻板的催促與喧囂，只有輕柔的音樂、每日新鮮出爐的手作甜點，以及三隻性格各異的店貓店長。無論你是來工作閱讀、和朋友聊天，或是單純想被毛孩療癒，都歡迎在這裡慢慢度過一段屬於自己的日常。
+                        </p>
+                    </div>
+
+                    <!-- 三個核心特色小圖示 -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-10">
+                        <div class="bg-white/80 rounded-2xl p-5 border border-oat/70 shadow-sm hover:shadow-md transition-shadow text-center">
+                            <div class="w-12 h-12 mx-auto rounded-full bg-latte text-cocoa flex items-center justify-center mb-3 text-lg">
+                                <i class="fa-solid fa-mug-hot"></i>
+                            </div>
+                            <h3 class="font-bold text-espresso text-sm mb-1">手沖單品咖啡</h3>
+                            <p class="text-xs text-cocoa/80 leading-relaxed">嚴選莊園精品豆，職人新鮮烘焙與手沖</p>
+                        </div>
+
+                        <div class="bg-white/80 rounded-2xl p-5 border border-oat/70 shadow-sm hover:shadow-md transition-shadow text-center">
+                            <div class="w-12 h-12 mx-auto rounded-full bg-latte text-cocoa flex items-center justify-center mb-3 text-lg">
+                                <i class="fa-solid fa-heart"></i>
+                            </div>
+                            <h3 class="font-bold text-espresso text-sm mb-1">浪貓友善空間</h3>
+                            <p class="text-xs text-cocoa/80 leading-relaxed">寬敞無壓的動線設計，推廣溫柔領養理念</p>
+                        </div>
+
+                        <div class="bg-white/80 rounded-2xl p-5 border border-oat/70 shadow-sm hover:shadow-md transition-shadow text-center">
+                            <div class="w-12 h-12 mx-auto rounded-full bg-latte text-cocoa flex items-center justify-center mb-3 text-lg">
+                                <i class="fa-solid fa-cake-candles"></i>
+                            </div>
+                            <h3 class="font-bold text-espresso text-sm mb-1">每日限量手作甜點</h3>
+                            <p class="text-xs text-cocoa/80 leading-relaxed">減糖配方搭配天然食材，新鮮出爐</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 2. 貓咪介紹 Our Cats ==================== -->
+    <section id="cats" class="py-20 sm:py-28 bg-latte/60 relative">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+            <!-- 區塊標題 -->
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <span class="text-sm font-serif tracking-[0.2em] text-caramel uppercase font-semibold">Our Cats</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-espresso mt-2 mb-4">認識我們的店貓夥伴</h2>
+                <p class="text-cocoa text-[15px] sm:text-base">
+                    每位毛孩店長都有自己獨特的小脾氣與最喜歡的午睡角落，來店裡時別忘了輕聲跟牠們打聲招呼喔！
+                </p>
+            </div>
+
+            <!-- 三隻店貓卡片網格 -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- 店貓 1：奶茶 -->
+                <article class="group bg-cream rounded-3xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 border border-oat/60 reveal">
+                    <div class="relative aspect-[4/4] overflow-hidden bg-oat">
+                        <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=800&q=80" 
+                             onerror="this.onerror=null;this.src='https://placehold.co/600x600/EFE6D8/6B4F3B?text=Nai-Cha'"
+                             alt="店貓 奶茶" 
+                             class="w-full h-full object-cover img-zoom">
+                        <span class="absolute top-4 right-4 px-3.5 py-1 rounded-full bg-cream/95 backdrop-blur-sm text-rose-500 text-xs font-bold shadow-sm flex items-center gap-1">
+                            ♀ 女生
+                        </span>
+                    </div>
+                    <div class="p-6 sm:p-7">
+                        <div class="flex items-baseline justify-between mb-1">
+                            <h3 class="text-2xl font-bold text-espresso">奶茶</h3>
+                            <span class="font-serif italic text-caramel text-base">Nai-Cha</span>
+                        </div>
+                        <p class="text-xs font-medium text-cocoa/80 mb-4 flex items-center gap-1.5">
+                            <i class="fa-solid fa-paw text-caramel"></i> 橘白米克斯
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-2.5 py-1 rounded-full bg-latte text-cocoa text-xs font-medium">#溫柔親人</span>
+                            <span class="px-2.5 py-1 rounded-full bg-latte text-cocoa text-xs font-medium">#曬太陽專家</span>
+                            <span class="px-2.5 py-1 rounded-full bg-latte text-cocoa text-xs font-medium">#呼嚕引擎</span>
+                        </div>
+                        <p class="text-sm text-cocoa leading-relaxed">
+                            個性溫柔親人，喜歡曬太陽跟坐在客人腿上打呼嚕。只要你安靜地坐在窗邊，牠很可能會默默走過來窩在你身邊陪你喝咖啡。
+                        </p>
+                    </div>
+                </article>
+
+                <!-- 店貓 2：芝麻 -->
+                <article class="group bg-cream rounded-3xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 border border-oat/60 reveal" style="transition-delay: 100ms;">
+                    <div class="relative aspect-[4/4] overflow-hidden bg-oat">
+                        <img src="https://images.unsplash.com/photo-1519052537078-e6302a4968d4?auto=format&fit=crop&w=800&q=80" 
+                             onerror="this.onerror=null;this.src='https://placehold.co/600x600/EFE6D8/6B4F3B?text=Sesame'"
+                             alt="店貓 芝麻" 
+                             class="w-full h-full object-cover img-zoom">
+                        <span class="absolute top-4 right-4 px-3.5 py-1 rounded-full bg-cream/95 backdrop-blur-sm text-sky-600 text-xs font-bold shadow-sm flex items-center gap-1">
+                            ♂ 男生
+                        </span>
+                    </div>
+                    <div class="p-6 sm:p-7">
+                        <div class="flex items-baseline justify-between mb-1">
+                            <h3 class="text-2xl font-bold text-espresso">芝麻</h3>
+                            <span class="font-serif italic text-caramel text-base">Sesame</span>
+                        </div>
+                        <p class="text-xs font-medium text-cocoa/80 mb-4 flex items-center gap-1.5">
+                            <i class="fa-solid fa-paw text-caramel"></i> 黑貓米克斯
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-2.5 py-1 rounded-full bg-latte text-cocoa text-xs font-medium">#傲嬌紳士</span>
+                            <span class="px-2.5 py-1 rounded-full bg-latte text-cocoa text-xs font-medium">#高處觀察家</span>
+                            <span class="px-2.5 py-1 rounded-full bg-latte text-cocoa text-xs font-medium">#逗貓棒控</span>
+                        </div>
+                        <p class="text-sm text-cocoa leading-relaxed">
+                            傲嬌小紳士，最愛在吧檯高處默默觀察大家，用逗貓棒就能收服。表面看起來酷酷的，其實熟了以後最喜歡讓人輕輕抓下巴。
+                        </p>
+                    </div>
+                </article>
+
+                <!-- 店貓 3：棉花糖 -->
+                <article class="group bg-cream rounded-3xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 border border-oat/60 reveal" style="transition-delay: 200ms;">
+                    <div class="relative aspect-[4/4] overflow-hidden bg-oat">
+                        <img src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=800&q=80" 
+                             onerror="this.onerror=null;this.src='https://placehold.co/600x600/EFE6D8/6B4F3B?text=Marshmallow'"
+                             alt="店貓 棉花糖" 
+                             class="w-full h-full object-cover img-zoom">
+                        <span class="absolute top-4 right-4 px-3.5 py-1 rounded-full bg-cream/95 backdrop-blur-sm text-rose-500 text-xs font-bold shadow-sm flex items-center gap-1">
+                            ♀ 女生
+                        </span>
+                    </div>
+                    <div class="p-6 sm:p-7">
+                        <div class="flex items-baseline justify-between mb-1">
+                            <h3 class="text-2xl font-bold text-espresso">棉花糖</h3>
+                            <span class="font-serif italic text-caramel text-base">Marshmallow</span>
+                        </div>
+                        <p class="text-xs font-medium text-cocoa/80 mb-4 flex items-center gap-1.5">
+                            <i class="fa-solid fa-paw text-caramel"></i> 三花布偶混血
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-2.5 py-1 rounded-full bg-latte text-cocoa text-xs font-medium">#好奇寶寶</span>
+                            <span class="px-2.5 py-1 rounded-full bg-latte text-cocoa text-xs font-medium">#蓬鬆毛茸茸</span>
+                            <span class="px-2.5 py-1 rounded-full bg-latte text-cocoa text-xs font-medium">#鬆餅雷達</span>
+                        </div>
+                        <p class="text-sm text-cocoa leading-relaxed">
+                            好奇心旺盛的貪吃鬼，每次聞到鬆餅香氣就會立刻湊過來。記得要看好桌上的點心，牠可是會用無辜的大眼睛一直盯著你喔！
+                        </p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. 咖啡廳菜單 Cafe Menu ==================== -->
+    <section id="menu" class="py-20 sm:py-28 bg-cream">
+        <div class="max-w-5xl mx-auto px-5 sm:px-8">
+            <!-- 區塊標題 -->
+            <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                <span class="text-sm font-serif tracking-[0.2em] text-caramel uppercase font-semibold">Cafe Menu</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-espresso mt-2 mb-4">呼嚕日常菜單</h2>
+                <p class="text-cocoa text-[15px] sm:text-base">
+                    每一杯咖啡與每一份甜點，都是我們為你用心準備的療癒時光。
+                </p>
+            </div>
+
+            <!-- 分頁切換標籤 -->
+            <div class="flex flex-wrap justify-center gap-3 mb-12 reveal">
+                <button type="button" data-category="coffee" class="menu-tab px-6 py-2.5 rounded-full text-sm font-bold transition-all bg-cocoa text-cream shadow-md">
+                    <i class="fa-solid fa-mug-saucer mr-1.5"></i> 精選咖啡
+                </button>
+                <button type="button" data-category="noncoffee" class="menu-tab px-6 py-2.5 rounded-full text-sm font-bold transition-all bg-latte text-cocoa hover:bg-oat">
+                    <i class="fa-solid fa-leaf mr-1.5"></i> 非咖啡飲品
+                </button>
+                <button type="button" data-category="dessert" class="menu-tab px-6 py-2.5 rounded-full text-sm font-bold transition-all bg-latte text-cocoa hover:bg-oat">
+                    <i class="fa-solid fa-cookie-bite mr-1.5"></i> 手作甜點
+                </button>
+            </div>
+
+            <!-- 菜單內容顯示區 -->
+            <div id="menu-container" class="grid grid-cols-1 md:grid-cols-2 gap-6 reveal">
+                <!-- 由 JavaScript 動態渲染 -->
+            </div>
+
+            <!-- 貼心小備註 -->
+            <p class="text-center text-xs text-cocoa/75 mt-10 reveal">
+                ＊ 內用低消為每人一杯飲品，客滿時用餐時間為 120 分鐘。飲品皆可免費調整冰量與甜度。
+            </p>
+        </div>
+    </section>
+
+    <!-- ==================== 4. 咖啡廳內實景及氛圍照片 Gallery ==================== -->
+    <section id="gallery" class="py-20 sm:py-28 bg-latte/50">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+            <!-- 區塊標題 -->
+            <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+                <span class="text-sm font-serif tracking-[0.2em] text-caramel uppercase font-semibold">Gallery &amp; Atmosphere</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-espresso mt-2 mb-4">空間實景與氛圍</h2>
+                <p class="text-cocoa text-[15px] sm:text-base">
+                    點擊照片可放大檢視，提前感受呼嚕日常的每個溫暖角落。
+                </p>
+            </div>
+
+            <!-- Bento Grid 質感相簿網格 -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 reveal">
+                <!-- 照片 1 -->
+                <button type="button" class="gallery-item group relative overflow-hidden rounded-3xl aspect-[4/3] sm:col-span-2 lg:col-span-2 bg-oat shadow-sm focus:outline-none focus:ring-2 focus:ring-caramel"
+                        data-src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1200&q=85"
+                        data-title="陽光灑落的木質窗邊座位"
+                        data-desc="午後的暖陽透過大面玻璃灑落在溫潤的橡木桌上，是奶茶最喜歡打盹的黃金位置。">
+                    <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1200&q=80" 
+                         onerror="this.onerror=null;this.src='https://placehold.co/900x600/EFE6D8/6B4F3B?text=Window+Seats'"
+                         alt="陽光灑落的木質窗邊座位" class="w-full h-full object-cover img-zoom">
+                    <div class="absolute inset-0 bg-gradient-to-t from-espresso/75 via-espresso/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6 text-left">
+                        <div class="text-cream">
+                            <p class="font-bold text-lg">陽光灑落的木質窗邊座位</p>
+                            <p class="text-xs text-cream/85 mt-1"><i class="fa-solid fa-magnifying-glass-plus mr-1"></i> 點擊放大檢視</p>
+                        </div>
+                    </div>
+                </button>
+
+                <!-- 照片 2 -->
+                <button type="button" class="gallery-item group relative overflow-hidden rounded-3xl aspect-[4/3] lg:aspect-auto bg-oat shadow-sm focus:outline-none focus:ring-2 focus:ring-caramel"
+                        data-src="https://images.unsplash.com/photo-1545249390-6bdfa286032f?auto=format&fit=crop&w=1000&q=85"
+                        data-title="貓跳台與貓咪互動區"
+                        data-desc="專為貓咪設計的立體木質天空步道與跳台，讓牠們能自由穿梭與俯瞰整間咖啡廳。">
+                    <img src="https://images.unsplash.com/photo-1545249390-6bdfa286032f?auto=format&fit=crop&w=800&q=80" 
+                         onerror="this.onerror=null;this.src='https://placehold.co/600x600/EFE6D8/6B4F3B?text=Cat+Playground'"
+                         alt="貓跳台與貓咪互動區" class="w-full h-full object-cover img-zoom">
+                    <div class="absolute inset-0 bg-gradient-to-t from-espresso/75 via-espresso/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6 text-left">
+                        <div class="text-cream">
+                            <p class="font-bold text-base">貓跳台與貓咪互動區</p>
+                            <p class="text-xs text-cream/85 mt-1"><i class="fa-solid fa-magnifying-glass-plus mr-1"></i> 點擊放大檢視</p>
+                        </div>
+                    </div>
+                </button>
+
+                <!-- 照片 3 -->
+                <button type="button" class="gallery-item group relative overflow-hidden rounded-3xl aspect-[4/3] bg-oat shadow-sm focus:outline-none focus:ring-2 focus:ring-caramel"
+                        data-src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1000&q=85"
+                        data-title="吧檯手沖咖啡特寫"
+                        data-desc="細緻控溫與穩定注水，釋放單品咖啡豆最純淨的花果香氣與圓潤尾韻。">
+                    <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80" 
+                         onerror="this.onerror=null;this.src='https://placehold.co/800x600/EFE6D8/6B4F3B?text=Pour+Over'"
+                         alt="吧檯手沖咖啡特寫" class="w-full h-full object-cover img-zoom">
+                    <div class="absolute inset-0 bg-gradient-to-t from-espresso/75 via-espresso/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6 text-left">
+                        <div class="text-cream">
+                            <p class="font-bold text-base">吧檯手沖咖啡特寫</p>
+                            <p class="text-xs text-cream/85 mt-1"><i class="fa-solid fa-magnifying-glass-plus mr-1"></i> 點擊放大檢視</p>
+                        </div>
+                    </div>
+                </button>
+
+                <!-- 照片 4 -->
+                <button type="button" class="gallery-item group relative overflow-hidden rounded-3xl aspect-[4/3] bg-oat shadow-sm focus:outline-none focus:ring-2 focus:ring-caramel"
+                        data-src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=1000&q=85"
+                        data-title="溫馨沙發休息區"
+                        data-desc="柔軟的布藝沙發與抱枕，非常適合與三五好友窩在這裡聊一下午。">
+                    <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=800&q=80" 
+                         onerror="this.onerror=null;this.src='https://placehold.co/800x600/EFE6D8/6B4F3B?text=Sofa+Lounge'"
+                         alt="溫馨沙發休息區" class="w-full h-full object-cover img-zoom">
+                    <div class="absolute inset-0 bg-gradient-to-t from-espresso/75 via-espresso/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6 text-left">
+                        <div class="text-cream">
+                            <p class="font-bold text-base">溫馨沙發休息區</p>
+                            <p class="text-xs text-cream/85 mt-1"><i class="fa-solid fa-magnifying-glass-plus mr-1"></i> 點擊放大檢視</p>
+                        </div>
+                    </div>
+                </button>
+
+                <!-- 照片 5 -->
+                <button type="button" class="gallery-item group relative overflow-hidden rounded-3xl aspect-[4/3] bg-oat shadow-sm focus:outline-none focus:ring-2 focus:ring-caramel"
+                        data-src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=1000&q=85"
+                        data-title="甜點與咖啡擺盤"
+                        data-desc="每日限量手作甜點搭配現沖拿鐵，視覺與味覺的雙重療癒享受。">
+                    <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=800&q=80" 
+                         onerror="this.onerror=null;this.src='https://placehold.co/800x600/EFE6D8/6B4F3B?text=Dessert+Set'"
+                         alt="甜點與咖啡擺盤" class="w-full h-full object-cover img-zoom">
+                    <div class="absolute inset-0 bg-gradient-to-t from-espresso/75 via-espresso/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6 text-left">
+                        <div class="text-cream">
+                            <p class="font-bold text-base">甜點與咖啡擺盤</p>
+                            <p class="text-xs text-cream/85 mt-1"><i class="fa-solid fa-magnifying-glass-plus mr-1"></i> 點擊放大檢視</p>
+                        </div>
+                    </div>
+                </button>
+
+                <!-- 照片 6 -->
+                <button type="button" class="gallery-item group relative overflow-hidden rounded-3xl aspect-[4/3] sm:col-span-2 lg:col-span-3 lg:aspect-[21/8] bg-oat shadow-sm focus:outline-none focus:ring-2 focus:ring-caramel"
+                        data-src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1400&q=85"
+                        data-title="夜晚暖黃燈光氛圍"
+                        data-desc="夕陽西下後，店內點起溫柔的暖黃吊燈，伴隨著淡淡的烘焙香氣，是最放鬆的晚間時光。">
+                    <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1400&q=80" 
+                         onerror="this.onerror=null;this.src='https://placehold.co/1200x500/EFE6D8/6B4F3B?text=Evening+Vibe'"
+                         alt="夜晚暖黃燈光氛圍" class="w-full h-full object-cover img-zoom">
+                    <div class="absolute inset-0 bg-gradient-to-t from-espresso/75 via-espresso/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6 text-left">
+                        <div class="text-cream">
+                            <p class="font-bold text-lg">夜晚暖黃燈光氛圍</p>
+                            <p class="text-xs text-cream/85 mt-1"><i class="fa-solid fa-magnifying-glass-plus mr-1"></i> 點擊放大檢視</p>
+                        </div>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 頁尾 Footer ==================== -->
+    <footer id="footer" class="bg-espresso text-cream/90 pt-16 pb-10">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-cream/15">
+                <!-- 品牌資訊 -->
+                <div class="md:col-span-4">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-full bg-caramel text-espresso flex items-center justify-center">
+                            <i class="fa-solid fa-paw text-lg"></i>
+                        </div>
+                        <div>
+                            <span class="block text-xl font-bold tracking-wider text-cream">呼嚕日常</span>
+                            <span class="block text-[11px] font-serif tracking-[0.2em] text-caramel uppercase">Purr &amp; Pour</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-cream/75 leading-relaxed mb-5">
+                        結合職人手沖咖啡與浪貓中途理念，期望為台南永康打造一個充滿愛與香氣的療癒角落。
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <a href="#" aria-label="Instagram" class="w-9 h-9 rounded-full bg-cream/10 hover:bg-caramel hover:text-espresso transition-colors flex items-center justify-center">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="#" aria-label="Facebook" class="w-9 h-9 rounded-full bg-cream/10 hover:bg-caramel hover:text-espresso transition-colors flex items-center justify-center">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+                        <a href="#" aria-label="LINE" class="w-9 h-9 rounded-full bg-cream/10 hover:bg-caramel hover:text-espresso transition-colors flex items-center justify-center">
+                            <i class="fa-brands fa-line"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 聯絡與營業時間 -->
+                <div class="md:col-span-4">
+                    <h3 class="text-base font-bold text-cream mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-store text-caramel"></i> 營業與聯絡資訊
+                    </h3>
+                    <ul class="space-y-3 text-sm text-cream/80">
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-location-dot mt-1 text-caramel w-4"></i>
+                            <span>台南市永康區暖陽路 88 號</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-regular fa-clock mt-1 text-caramel w-4"></i>
+                            <span>週二至週日 11:00 - 20:00<br><span class="text-xs text-cream/60">（每週一公休，最後點餐 19:15）</span></span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-phone text-caramel w-4"></i>
+                            <span>(06) 202-8866（歡迎來電或私訊訂位）</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- 入店小叮嚀 -->
+                <div class="md:col-span-4">
+                    <h3 class="text-base font-bold text-cream mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-heart text-caramel"></i> 入店小叮嚀
+                    </h3>
+                    <ul class="space-y-2.5 text-sm text-cream/80">
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-caramel mt-1 text-xs"></i>
+                            <span>拍照時請務必關閉閃光燈，保護貓咪的眼睛。</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-caramel mt-1 text-xs"></i>
+                            <span>請溫柔對待貓咪，勿強行抱起或追逐牠們。</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-caramel mt-1 text-xs"></i>
+                            <span>請勿自行攜帶外食或零食餵食店貓。</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-caramel mt-1 text-xs"></i>
+                            <span>店內請輕聲細語，一起守護舒適的空間。</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-cream/55">
+                <p>&copy; 2026 呼嚕日常 Purr &amp; Pour. All rights reserved.</p>
+                <p>以溫暖與愛打造・Made with <i class="fa-solid fa-heart text-caramel mx-0.5"></i> for Cats &amp; Coffee</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== 燈箱 Lightbox Modal ==================== -->
+    <div id="lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-espresso/90 backdrop-blur-sm p-4 sm:p-6 transition-opacity duration-300 opacity-0" role="dialog" aria-modal="true">
+        <button id="lightbox-close" aria-label="關閉燈箱" class="absolute top-5 right-5 w-11 h-11 rounded-full bg-cream/15 hover:bg-cream/30 text-cream flex items-center justify-center transition-colors text-xl z-10">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div class="max-w-4xl w-full bg-cream rounded-3xl overflow-hidden shadow-2xl transform scale-95 transition-transform duration-300" id="lightbox-card">
+            <div class="bg-espresso/5 max-h-[68vh] flex items-center justify-center overflow-hidden">
+                <img id="lightbox-img" src="" alt="" class="w-full h-full max-h-[68vh] object-contain">
+            </div>
+            <div class="p-6 sm:p-7 bg-cream">
+                <h3 id="lightbox-title" class="text-xl font-bold text-espresso mb-1.5"></h3>
+                <p id="lightbox-desc" class="text-sm text-cocoa leading-relaxed"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JavaScript 互動邏輯 ==================== -->
+    <script>
+        // 1. 菜單資料定義
+        const menuData = {
+            coffee: [
+                {
+                    name: '呼嚕特調拿鐵',
+                    price: '$150',
+                    desc: '絲滑綿密的鮮奶泡融合堅果巧克力風味濃縮，溫順回甘。',
+                    popular: true,
+                    icon: 'fa-mug-hot'
+                },
+                {
+                    name: '淺焙耶加雪菲手沖',
+                    price: '$160',
+                    desc: '清雅茉莉花香與明亮柑橘酸值，尾韻帶有蜂蜜甜感。',
+                    popular: true,
+                    icon: 'fa-droplet'
+                },
+                {
+                    name: '黑糖海鹽卡布奇諾',
+                    price: '$155',
+                    desc: '炙燒手炒黑糖脆皮搭配微鹹海鹽奶泡，層次豐富迷人。',
+                    popular: false,
+                    icon: 'fa-mug-saucer'
+                },
+                {
+                    name: '焦糖肉桂燕麥拿鐵',
+                    price: '$165',
+                    desc: '香醇植物燕麥奶佐以溫潤肉桂與焦糖香氣，冬日首選。',
+                    popular: false,
+                    icon: 'fa-seedling'
+                }
+            ],
+            noncoffee: [
+                {
+                    name: '小山園抹茶歐蕾',
+                    price: '$160',
+                    desc: '嚴選日本宇治若竹抹茶粉現刷，茶韻濃厚不苦澀。',
+                    popular: true,
+                    icon: 'fa-leaf'
+                },
+                {
+                    name: '蜂蜜洋甘菊舒緩茶',
+                    price: '$140',
+                    desc: '無咖啡因花草茶搭配台南小農龍眼蜜，放鬆身心靈。',
+                    popular: false,
+                    icon: 'fa-spa'
+                },
+                {
+                    name: '季節水果氣泡飲',
+                    price: '$145',
+                    desc: '當季新鮮果醬結合細緻氣泡水，清爽解膩充滿活力。',
+                    popular: false,
+                    icon: 'fa-glass-water'
+                }
+            ],
+            dessert: [
+                {
+                    name: '焦糖海鹽巴斯克乳酪',
+                    price: '$160',
+                    desc: '外層微焦香氣四溢，內餡如布丁般半熟綿密入口即化。',
+                    popular: true,
+                    icon: 'fa-cheese'
+                },
+                {
+                    name: '貓掌造型現烤鬆餅',
+                    price: '$180',
+                    desc: '外酥內軟的可愛貓掌鬆餅，附鮮奶油、楓糖與季節水果。',
+                    popular: true,
+                    icon: 'fa-paw'
+                },
+                {
+                    name: '法式經典提拉米蘇',
+                    price: '$170',
+                    desc: '浸泡濃縮咖啡與咖啡酒的手指餅乾，交織馬斯卡彭起司。',
+                    popular: false,
+                    icon: 'fa-cake-candles'
+                }
+            ]
+        };
+
+        // 2. 渲染菜單函式
+        const menuContainer = document.getElementById('menu-container');
+        const menuTabs = document.querySelectorAll('.menu-tab');
+
+        function renderMenu(category) {
+            const items = menuData[category] || [];
+            menuContainer.innerHTML = items.map((item, idx) => `
+                <div class="menu-item-animate bg-white/85 rounded-2xl p-6 border border-oat/70 shadow-sm hover:shadow-md transition-all flex items-start justify-between gap-4" style="animation-delay: ${idx * 60}ms">
+                    <div class="flex items-start gap-4">
+                        <div class="w-11 h-11 shrink-0 rounded-2xl bg-latte text-cocoa flex items-center justify-center text-base mt-0.5">
+                            <i class="fa-solid ${item.icon}"></i>
+                        </div>
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                                <h3 class="text-lg font-bold text-espresso">${item.name}</h3>
+                                ${item.popular ? `<span class="px-2.5 py-0.5 rounded-full bg-caramel/20 text-cocoa text-[11px] font-bold tracking-wide"><i class="fa-solid fa-star text-caramel mr-0.5"></i> 人氣推薦</span>` : ''}
+                            </div>
+                            <p class="text-sm text-cocoa/85 leading-relaxed">${item.desc}</p>
+                        </div>
+                    </div>
+                    <span class="text-lg font-bold font-serif text-cocoa shrink-0">${item.price}</span>
+                </div>
+            `).join('');
+        }
+
+        // 綁定菜單分頁切換事件
+        menuTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                menuTabs.forEach(t => {
+                    t.classList.remove('bg-cocoa', 'text-cream', 'shadow-md');
+                    t.classList.add('bg-latte', 'text-cocoa');
+                });
+                tab.classList.remove('bg-latte', 'text-cocoa');
+                tab.classList.add('bg-cocoa', 'text-cream', 'shadow-md');
+                renderMenu(tab.dataset.category);
+            });
+        });
+
+        // 初始渲染精選咖啡
+        renderMenu('coffee');
+
+        // 3. 手機版選單開關
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            const icon = mobileMenuBtn.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-xmark');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                const icon = mobileMenuBtn.querySelector('i');
+                icon.classList.add('fa-bars');
+                icon.classList.remove('fa-xmark');
+            });
+        });
+
+        // 4. 捲動顯示動畫 (Intersection Observer)
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // 5. 燈箱 Lightbox 功能
+        const lightbox = document.getElementById('lightbox');
+        const lightboxCard = document.getElementById('lightbox-card');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxTitle = document.getElementById('lightbox-title');
+        const lightboxDesc = document.getElementById('lightbox-desc');
+        const lightboxClose = document.getElementById('lightbox-close');
+        const galleryItems = document.querySelectorAll('.gallery-item');
+
+        function openLightbox(src, title, desc) {
+            lightboxImg.src = src;
+            lightboxImg.alt = title;
+            lightboxTitle.textContent = title;
+            lightboxDesc.textContent = desc;
+
+            lightbox.classList.remove('hidden');
+            lightbox.classList.add('flex');
+            document.body.classList.add('overflow-hidden');
+
+            requestAnimationFrame(() => {
+                lightbox.classList.remove('opacity-0');
+                lightboxCard.classList.remove('scale-95');
+                lightboxCard.classList.add('scale-100');
+            });
+        }
+
+        function closeLightbox() {
+            lightbox.classList.add('opacity-0');
+            lightboxCard.classList.remove('scale-100');
+            lightboxCard.classList.add('scale-95');
+            document.body.classList.remove('overflow-hidden');
+
+            setTimeout(() => {
+                lightbox.classList.add('hidden');
+                lightbox.classList.remove('flex');
+                lightboxImg.src = '';
+            }, 250);
+        }
+
+        galleryItems.forEach(item => {
+            item.addEventListener('click', () => {
+                openLightbox(item.dataset.src, item.dataset.title, item.dataset.desc);
+            });
+        });
+
+        lightboxClose.addEventListener('click', closeLightbox);
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) closeLightbox();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !lightbox.classList.contains('hidden')) {
+                closeLightbox();
+            }
+        });
+    </script>
+</body>
+</html>
